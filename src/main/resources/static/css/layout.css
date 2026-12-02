@@ -404,6 +404,32 @@
   color: var(--c-ink-soft);
 }
 
+.password-box {
+  position: relative;
+}
+
+.password-box .input {
+  padding-right: 4.5rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--s-3);
+  transform: translateY(-50%);
+  padding: var(--s-1) var(--s-2);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--c-ink);
+}
+
 .auth__hint {
   margin-top: var(--s-4);
   padding: var(--s-3);

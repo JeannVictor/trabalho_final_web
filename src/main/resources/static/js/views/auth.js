@@ -13,10 +13,24 @@ export function renderAuth(container, { onSignedIn }) {
     const username = input({ autocomplete: "username", autocapitalize: "none", spellcheck: "false" });
     const password = input({ type: "password", autocomplete: registering ? "new-password" : "current-password" });
     const submit = h("button", { class: "btn btn--primary auth__submit", type: "submit", text: registering ? t.auth.register : t.auth.signIn });
+    const passwordField = field({ name: "password", label: t.auth.password, control: password, hint: registering ? t.auth.passwordHint : null });
     const form = h("form", { class: "form", novalidate: true },
       field({ name: "username", label: t.auth.username, control: username, hint: registering ? t.auth.usernameHint : null }),
-      field({ name: "password", label: t.auth.password, control: password, hint: registering ? t.auth.passwordHint : null }),
+      passwordField,
       submit);
+
+    // Show/hide toggle: wraps the password input so the button sits inside the field.
+    const showPassword = h("button", { class: "password-toggle", type: "button", text: t.auth.showPassword, "aria-controls": password.id, "aria-pressed": "false", on: {
+      click: () => {
+        const visible = password.type === "password";
+        password.type = visible ? "text" : "password";
+        showPassword.textContent = visible ? t.auth.hidePassword : t.auth.showPassword;
+        showPassword.setAttribute("aria-pressed", String(visible));
+      },
+    } });
+    const passwordBox = h("div", { class: "password-box" });
+    password.replaceWith(passwordBox);
+    passwordBox.append(password, showPassword);
 
     const toggle = h("button", { class: "link-button", type: "button", text: registering ? t.auth.toSignInLink : t.auth.toRegisterLink, on: {
       click: () => { registering = !registering; draw(); },

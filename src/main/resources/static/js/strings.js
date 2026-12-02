@@ -48,6 +48,8 @@ export const t = {
     lede: "Your books, readings and wishlist in one place.",
     username: "Username",
     password: "Password",
+    showPassword: "Show",
+    hidePassword: "Hide",
     signIn: "Sign in",
     register: "Create account",
     toRegister: "No account yet?",
